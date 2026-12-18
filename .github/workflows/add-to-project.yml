@@ -1,0 +1,16 @@
+name: Add Issue to zoria-scrum
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  add-to-project:
+    name: Add opened issue to zoria-scrum
+    runs-on: ubuntu-latest
+    steps:
+      - name: Add issue to project zoria-scrum
+        uses: actions/add-to-project@v2.0.1
+        with:
+          project-url: https://github.com/orgs/proyecto-avanzada/projects/1
+          github-token: ${{ secrets.ADD_TO_PROJECT_PAT }}
